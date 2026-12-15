@@ -70,7 +70,7 @@ images = await client.render(
 )
 ```
 
-The option also works with `client.renders.create()`. The server supports pattern appearance for AK-47 preview, front, and back images. Omit `views` to request all three, or provide a subset. Pattern appearance preserves the original preview lighting. The server determines availability; unsupported items return HTTP 422 with code `unsupported_appearance`.
+The option also works with `client.renders.create()`. Pattern appearance supports preview, front, and back for every item in the rendering catalog, including firearms, knives and gloves. Omit `views` to request all three, or provide a subset. The existing AK-47 pattern preview keeps its original lighting. The server determines availability; unsupported items return HTTP 422 with code `unsupported_appearance`.
 
 `framing` picks the camera for guns that have a charm camera. Omit it, pass `None`, or use `framing="auto"` to use the charm camera only when the item has a charm. Use `framing="charm"` to use the charm camera for every item of such a gun, with or without a charm, so all its images share one perspective. Use `framing="standard"` to always use the gun's normal camera, even when the item has a charm:
 

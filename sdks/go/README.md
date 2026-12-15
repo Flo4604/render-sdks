@@ -65,12 +65,12 @@ Omit `Appearance` or use `render.AppearanceDefault` to preserve the original lig
 
 ```go
 images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: akInspectURL,
+    InspectURL: inspectURL,
     Appearance: render.AppearancePattern,
 })
 ```
 
-The server supports pattern appearance for AK-47 preview, front, and back images. Omit `Views` to request all three, or provide a subset. Pattern appearance preserves the original preview lighting. Unsupported items return HTTP 422 with code `unsupported_appearance`; the SDK preserves that error. The server determines support, so the SDK does not restrict items or views locally.
+Pattern appearance supports preview, front, and back for every item in the rendering catalog, including firearms, knives and gloves. Omit `Views` to request all three, or provide a subset. The existing AK-47 pattern preview keeps its original lighting. Unsupported items return HTTP 422 with code `unsupported_appearance`; the SDK preserves that error. The server determines support, so the SDK does not restrict items or views locally.
 
 `Framing` picks the camera for guns that have a charm camera. Omit it or use `render.FramingAuto` to use the charm camera only when the item has a charm. Use `render.FramingCharm` to use the charm camera for every item of such a gun, with or without a charm, so all its images share one perspective. Use `render.FramingStandard` to always use the gun's normal camera, even when the item has a charm:
 
