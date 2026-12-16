@@ -17,12 +17,36 @@ public sealed record RenderRequest
     public RenderAppearance? Appearance { get; init; }
     // The camera for a gun that has a charm camera. Null behaves as Auto.
     public RenderFraming? Framing { get; init; }
+    // Omit to keep the inspected name. RenderNameTag.Clear removes it.
+    [JsonConverter(typeof(RenderNameTagConverter))]
+    public RenderNameTag? NameTag { get; init; }
     public int? StatTrak { get; init; }
     // How long the API keeps the images. Null uses the API key's default, which keeps them forever
     // unless the key sets one.
     [JsonPropertyName("retentionSeconds")]
     [JsonConverter(typeof(RenderRetentionConverter))]
     public RenderRetention? Retention { get; init; }
+}
+
+public sealed record RenderNameTag
+{
+    internal string? Text { get; }
+
+    private RenderNameTag(string? text) { Text = text; }
+
+    public static RenderNameTag Clear { get; } = new((string?)null);
+
+    public static implicit operator RenderNameTag(string text) =>
+        new(text ?? throw new ArgumentNullException(nameof(text)));
+}
+
+internal sealed class RenderNameTagConverter : JsonConverter<RenderNameTag>
+{
+    public override RenderNameTag Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        throw new NotSupportedException();
+
+    public override void Write(Utf8JsonWriter writer, RenderNameTag value, JsonSerializerOptions options) =>
+        writer.WriteStringValue(value.Text);
 }
 
 public sealed record RenderRetention

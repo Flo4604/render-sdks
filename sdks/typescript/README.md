@@ -19,6 +19,12 @@ console.log(images.back);
 
 The default API URL is `https://render.medalbot.cc`. Supply `baseUrl` for local development. The package includes its public protocol types and has no private workspace dependencies.
 
+## Name tags
+
+Omit the name tag to keep the inspected name. Use `nameTag: "Medalbot"` to replace it or `nameTag: null` to remove it for this render. The inventory item stays unchanged. Each request in `renders.batch` can set its own tag.
+
+Use 1 to 20 Unicode code points on one line. The SDK rejects blank names and control characters. Only send the option to an API that supports `nameTag`. A replacement requires a weapon and a renderer with name tags enabled.
+
 ## Telemetry
 
 The client reports how long each call took on your side, so slow renders can be traced to the network, polling, retries or the calling process. Turn it off when you create the client:

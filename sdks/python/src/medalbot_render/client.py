@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from enum import Enum
-from types import TracebackType
+from types import EllipsisType, TracebackType
 from typing import Literal, Self, TypeVar
 from uuid import uuid4
 
@@ -81,6 +81,7 @@ def _submission(
     stat_trak: int | None,
     appearance: Appearance | None,
     framing: Framing | None,
+    name_tag: str | None | EllipsisType,
     retention_seconds: Retention,
 ) -> tuple[dict[str, object], _Context, tuple[View, ...]]:
     if not isinstance(inspect_url, str) or not 1 <= len(inspect_url) <= 32768:
@@ -114,6 +115,15 @@ def _submission(
         body["appearance"] = appearance
     if framing is not None:
         body["framing"] = framing
+    if name_tag is not ...:
+        if name_tag is not None and (
+            not isinstance(name_tag, str)
+            or len(name_tag) > 20
+            or not name_tag.replace("\ufeff", "").strip()
+            or re.search(r"[\x00-\x1f\x7f-\x9f\ud800-\udfff\u2028\u2029]", name_tag)
+        ):
+            raise ValueError("name_tag must contain 1 to 20 characters on one line")
+        body["nameTag"] = name_tag
     if not isinstance(retention_seconds, _KeyDefault):
         body["retentionSeconds"] = retention_seconds
     return (
@@ -398,6 +408,7 @@ class RenderClient:
         stat_trak: int | None = None,
         appearance: Appearance | None = None,
         framing: Framing | None = None,
+        name_tag: str | None | EllipsisType = ...,
         retention_seconds: Retention = _KEY_DEFAULT,
         timeout: float = 120,
         idempotency_key: str | None = None,
@@ -415,6 +426,7 @@ class RenderClient:
             stat_trak,
             appearance,
             framing,
+            name_tag,
             retention_seconds,
         )
 
@@ -446,6 +458,7 @@ class Renders:
         stat_trak: int | None = None,
         appearance: Appearance | None = None,
         framing: Framing | None = None,
+        name_tag: str | None | EllipsisType = ...,
         retention_seconds: Retention = _KEY_DEFAULT,
         timeout: float = 120,
         idempotency_key: str | None = None,
@@ -464,6 +477,7 @@ class Renders:
             stat_trak,
             appearance,
             framing,
+            name_tag,
             retention_seconds,
         )
         return await self._client._observe(

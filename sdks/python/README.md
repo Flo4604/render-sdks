@@ -28,6 +28,12 @@ asyncio.run(main())
 
 Python 3.11 or newer is required. The default API URL is `https://render.medalbot.cc`. Set `base_url` to use another server. The client owns an HTTP connection pool. Use its async context manager or call `await client.aclose()`.
 
+## Name tags
+
+Omit the name tag to keep the inspected name. Use `name_tag="Medalbot"` to replace it or `name_tag=None` to remove it for this render. The inventory item stays unchanged.
+
+Use 1 to 20 Unicode code points on one line. The SDK rejects blank names and control characters. Only send the option to an API that supports `nameTag`. A replacement requires a weapon and a renderer with name tags enabled.
+
 ## Telemetry
 
 The client reports how long each call took on your side, so slow renders can be traced to the network, polling, retries or the calling process. Turn it off when you create the client:

@@ -172,6 +172,29 @@ public sealed class RenderClient : IDisposable
             throw new ArgumentException("Unknown render framing", nameof(request));
         }
 
+        if (request.NameTag?.Text is { } text)
+        {
+            var count = 0;
+            var visible = false;
+            for (var i = 0; i < text.Length;)
+            {
+                if (!Rune.TryGetRuneAt(text, i, out var rune) || Rune.IsControl(rune) ||
+                    rune.Value is 0x2028 or 0x2029 || count >= 20)
+                {
+                    throw new ArgumentException("NameTag must contain 1 to 20 characters on one line", nameof(request));
+                }
+
+                visible |= !Rune.IsWhiteSpace(rune) && rune.Value != 0xfeff;
+                i += rune.Utf16SequenceLength;
+                count++;
+            }
+
+            if (!visible)
+            {
+                throw new ArgumentException("NameTag cannot be blank", nameof(request));
+            }
+        }
+
         if (request.StatTrak is < 0 or > 999999)
             throw new ArgumentOutOfRangeException(nameof(request), "StatTrak must be between 0 and 999999");
         if (request.Retention is { IsValid: false })

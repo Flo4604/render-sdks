@@ -10,15 +10,18 @@ const envelope = (data: unknown) => ({
   meta: { requestId: "req_fixture" },
   data,
 });
-const framings: (Framing | undefined)[] = [
-  undefined,
-  "auto",
-  "charm",
-  "standard",
+const options: { framing?: Framing; nameTag?: string | null }[] = [
+  {},
+  { framing: "auto" },
+  { framing: "charm" },
+  { framing: "standard" },
+  { nameTag: null },
+  { nameTag: "🐯".repeat(20) },
+  { framing: "charm", nameTag: "Medalbot" },
 ];
 
-test("render, create and batch preserve optional framing on the wire", async () => {
-  for (const framing of framings) {
+test("render, create and batch preserve framing and name tags on the wire", async () => {
+  for (const fields of options) {
     for (const method of ["render", "create", "batch"]) {
       let calls = 0;
       const client = new RenderClient({
@@ -35,7 +38,7 @@ test("render, create and batch preserve optional framing on the wire", async () 
             inspectUrl: "fixture",
             views: ["front"],
             format: "webp",
-            ...(framing === undefined ? {} : { framing }),
+            ...fields,
           };
           const body: unknown = JSON.parse(init.body);
           assert.deepEqual(
@@ -53,7 +56,7 @@ test("render, create and batch preserve optional framing on the wire", async () 
       const input: RenderInput = {
         inspectUrl: "fixture",
         views: ["front"],
-        ...(framing === undefined ? {} : { framing }),
+        ...fields,
       };
 
       if (method === "render") {
@@ -96,4 +99,10 @@ test("unknown framing values fail before any request", async () => {
   }
 
   assert.equal(calls, 0);
+});
+
+test("name tags reject invalid text before submission", () => {
+  for (const nameTag of ["", " ", "\ufeff", "a\nb", "\u0000", "\u2028", "\ud800", "🐯".repeat(21), 42]) {
+    assert.equal(RenderRequest.safeParse({ inspectUrl: "fixture", nameTag }).success, false);
+  }
 });

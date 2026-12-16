@@ -1,5 +1,16 @@
 # Changes
 
+## Name tags
+
+| SDK | Version |
+| --- | --- |
+| TypeScript | 0.1.9 |
+| Python | 0.1.9 |
+| Go | 0.1.9 |
+| C# | 0.1.7 |
+
+All four SDKs support the optional `nameTag` request field. Omit it to preserve the inspected name, send text to replace the name, or send JSON null to clear it for one render. Existing calls send the same request as before. Use the new field only with an API that supports name tags.
+
 ## Framing
 
 | SDK | Version |

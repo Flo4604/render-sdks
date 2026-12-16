@@ -23,6 +23,17 @@ export const RenderRequest = z.strictObject({
   format: Format.default("webp"),
   appearance: Appearance.optional(),
   framing: Framing.optional(),
+  nameTag: z
+    .string()
+    .refine(
+      (value) =>
+        [...value].length <= 20 &&
+        value.trim().length > 0 &&
+        !/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(value),
+      "Use 1 to 20 Unicode characters on one line without control characters",
+    )
+    .nullable()
+    .optional(),
   statTrak: z.int().min(0).max(999999).optional(),
   // Seconds the API keeps the images, from one hour to 30 days. Omit it for the key's
   // default; null keeps the images forever even when the key has a default.

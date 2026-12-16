@@ -5,7 +5,7 @@
 The module uses Go 1.22 or later and has no external dependencies. Install the public module:
 
 ```bash
-go get github.com/Flo4604/render-sdks/sdks/go@v0.1.8
+go get github.com/Flo4604/render-sdks/sdks/go@v0.1.9
 ```
 
 ```go
@@ -43,6 +43,12 @@ images, err := client.Render(ctx, render.RenderRequest{
 ```
 
 `Config.Timeout` defaults to 120 seconds and covers submission, retries, and polling together. A shorter context deadline takes precedence. Canceling the context stops the local wait and leaves shared GPU work running. Polls start at 500 milliseconds and increase to a maximum of 2 seconds.
+
+## Name tags
+
+Omit the name tag to keep the inspected name. Use `NameTag: render.SetNameTag("Medalbot")` to replace it or `NameTag: render.ClearNameTag()` to remove it for this render. The inventory item stays unchanged.
+
+Use 1 to 20 Unicode code points on one line. The SDK rejects blank names and control characters. Only send the option to an API that supports `nameTag`. A replacement requires a weapon and a renderer with name tags enabled.
 
 ## Telemetry
 

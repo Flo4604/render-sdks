@@ -1,6 +1,6 @@
 # Medalbot Render SDKs
 
-Official clients for `https://render.medalbot.cc`. Await a render call to receive public image URLs, whether the request hits the cache or needs GPU work. The SDKs handle polling and retries.
+Official clients for `https://render.medalbot.cc`. Await a render call to receive public image URLs, whether the request hits the cache or needs a new render. The SDKs handle polling and retries.
 
 All SDK source, tests, and package builds live here. The render service and native renderer remain private.
 
@@ -8,7 +8,7 @@ All SDK source, tests, and package builds live here. The render service and nati
 | --- | --- | --- |
 | TypeScript | [sdks/typescript](sdks/typescript) | `npm install @medalbot/render` |
 | Python | [sdks/python](sdks/python) | `pip install medalbot-render` |
-| Go | [sdks/go](sdks/go) | `go get github.com/Flo4604/render-sdks/sdks/go@v0.1.8` |
+| Go | [sdks/go](sdks/go) | `go get github.com/Flo4604/render-sdks/sdks/go@v0.1.9` |
 | C# | [sdks/csharp](sdks/csharp) | `dotnet add package Medalbot.Render` |
 
 ```ts

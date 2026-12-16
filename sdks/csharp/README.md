@@ -3,7 +3,7 @@
 `RenderAsync` returns finished image URLs, whether the images are cached or need a new render. It handles submission, retries, and polling. The package targets .NET 8 or later and has no package dependencies.
 
 ```sh
-dotnet add package Medalbot.Render --version 0.1.6
+dotnet add package Medalbot.Render --version 0.1.7
 ```
 
 ```csharp
@@ -20,6 +20,12 @@ Console.WriteLine(images.Back);
 ```
 
 Omit `Views` to request preview, front, and back. Images use lossless WebP by default. Set `Format = ImageFormat.Png` for PNG. Unrequested image properties are null. Reuse one client for concurrent requests, then dispose it when the application shuts down.
+
+## Name tags
+
+Omit the name tag to keep the inspected name. Use `NameTag = "Medalbot"` to replace it or `NameTag = RenderNameTag.Clear` to remove it for this render. The inventory item stays unchanged.
+
+Use 1 to 20 Unicode code points on one line. The SDK rejects blank names and control characters. Only send the option to an API that supports `nameTag`. A replacement requires a weapon and a renderer with name tags enabled.
 
 ## Telemetry
 

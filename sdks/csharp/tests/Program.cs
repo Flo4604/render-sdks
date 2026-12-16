@@ -77,6 +77,42 @@ tests.Add(("cached result returns images with the public wire format", async () 
 }
 ));
 
+tests.Add(("name tags preserve omission, removal and replacement", async () =>
+{
+    var name = string.Concat(Enumerable.Repeat("🐯", 20));
+    foreach (var input in new[] { request, request with { NameTag = RenderNameTag.Clear }, request with { NameTag = name } })
+    {
+        using var handler = new MockHandler(async (message, _) =>
+        {
+            using var body = JsonDocument.Parse(await message.Content!.ReadAsStringAsync());
+            Equal(input.NameTag != null, body.RootElement.TryGetProperty("nameTag", out var value));
+            if (input.NameTag != null)
+            {
+                Equal(input.NameTag == RenderNameTag.Clear ? null : name, value.GetString());
+            }
+
+            return Response(Complete());
+        });
+        using var client = Client(handler);
+        await client.RenderAsync(input);
+        await client.CreateAsync(input);
+        Equal(2, handler.Calls);
+    }
+}));
+
+tests.Add(("invalid name tags fail before submission", async () =>
+{
+    using var handler = new MockHandler((_, _) => throw new Exception("Unexpected request"));
+    using var client = Client(handler);
+    foreach (var text in new[] { "", " ", "\ufeff", "a\nb", "\u2028", "\ud800", new string('a', 21) })
+    {
+        var input = request with { NameTag = text };
+        await Throws<ArgumentException>(() => client.RenderAsync(input));
+        await Throws<ArgumentException>(() => client.CreateAsync(input));
+    }
+    Equal(0, handler.Calls);
+}));
+
 tests.Add(("appearance serializes explicit values and omits unspecified values for Render and Create", async () =>
 {
     foreach (var create in new[] { false, true })

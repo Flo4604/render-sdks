@@ -68,6 +68,8 @@ type RenderRequest struct {
 	Appearance Appearance `json:"appearance,omitempty"`
 	// Framing selects the camera. The zero value behaves as FramingAuto.
 	Framing Framing `json:"framing,omitempty"`
+	// NameTag overrides the displayed name. Nil keeps the inspected name.
+	NameTag *NameTag `json:"nameTag,omitempty"`
 	// StatTrak overrides the displayed counter. Nil preserves the item's counter.
 	StatTrak *int `json:"statTrak,omitempty"`
 	// Retention sets how long the API keeps the images. Nil uses the API key's default,
