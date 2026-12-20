@@ -1,3 +1,5 @@
+import { Webhooks } from "./webhooks.js";
+export * from "./webhooks.js";
 import { z } from "zod";
 import {
   RenderEnvelope,
@@ -85,6 +87,7 @@ export type ClientOptions = {
 };
 export class RenderClient {
   readonly renders;
+  readonly webhooks: Webhooks;
   private readonly fetcher: typeof fetch;
   private readonly baseUrl: string;
   private readonly reporter: Reporter | undefined;
@@ -113,6 +116,7 @@ export class RenderClient {
               }),
             rate,
           );
+    this.webhooks = new Webhooks((path, init) => this.request(path, init));
     this.renders = {
       create: (input: RenderInput, options: RenderOptions & LinkOptions = {}) =>
         this.observe("create", (call) =>
@@ -253,9 +257,11 @@ export class RenderClient {
   private async request(
     path: string,
     init: RequestInit,
-    call: Call,
+    call?: Call,
   ): Promise<unknown> {
-    for (let attempt = 0; attempt < 4; attempt++) {
+    // Webhook management writes have no idempotency key.
+    const lastAttempt = call || init.method === "GET" ? 3 : 0;
+    for (let attempt = 0; attempt <= lastAttempt; attempt++) {
       let response: Response;
       const startedAt = performance.now();
       try {
@@ -263,15 +269,15 @@ export class RenderClient {
           ...init,
           headers: {
             ...identity,
-            traceparent: call.traceparent(),
+            ...(call ? { traceparent: call.traceparent() } : {}),
             Authorization: `Bearer ${this.options.apiKey}`,
             "Content-Type": "application/json",
             ...init.headers,
           },
         });
       } catch (error) {
-        call.failure(startedAt);
-        if (init.signal?.aborted || attempt === 3) throw error;
+        call?.failure(startedAt);
+        if (init.signal?.aborted || attempt === lastAttempt) throw error;
         await this.backoff(
           call,
           200 * 2 ** attempt + Math.random() * 100,
@@ -280,9 +286,12 @@ export class RenderClient {
         continue;
       }
       const headersAt = performance.now();
-      if ([429, 502, 503, 504].includes(response.status) && attempt < 3) {
+      if (
+        [429, 502, 503, 504].includes(response.status) &&
+        attempt < lastAttempt
+      ) {
         await response.body?.cancel();
-        call.response(response, startedAt, headersAt);
+        call?.response(response, startedAt, headersAt);
         await this.backoff(
           call,
           Math.min(
@@ -299,7 +308,7 @@ export class RenderClient {
         continue;
       }
       const body: unknown = await response.json().catch(() => null);
-      call.response(response, startedAt, headersAt);
+      call?.response(response, startedAt, headersAt);
       if (!response.ok) {
         const parsed = z
           .object({
@@ -331,7 +340,14 @@ export class RenderClient {
     }
     throw new Error("Unreachable retry state");
   }
-  private async backoff(call: Call, ms: number, signal?: AbortSignal) {
+  private async backoff(
+    call: Call | undefined,
+    ms: number,
+    signal?: AbortSignal,
+  ) {
+    if (!call) {
+      return sleep(ms, signal);
+    }
     call.fields.retries++;
     const started = performance.now();
     try {

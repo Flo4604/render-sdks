@@ -3,7 +3,7 @@
 `RenderAsync` returns finished image URLs, whether the images are cached or need a new render. It handles submission, retries, and polling. The package targets .NET 8 or later and has no package dependencies.
 
 ```sh
-dotnet add package Medalbot.Render --version 0.1.6
+dotnet add package Medalbot.Render --version 0.2.0
 ```
 
 ```csharp
@@ -134,3 +134,21 @@ var zoom = Media.ImageUrl(images.Front!, ImageVariant.Zoom);
 The public recipes trim transparent padding, treating alpha values above 8 as visible. `small` fits within 500×220 at WebP quality 85, `card` fits within 1000×440 at quality 90, and `zoom` keeps the cropped native dimensions at quality 95. Resizing preserves the aspect ratio and never enlarges the image. The original lossless image stays unchanged.
 
 Helpers accept an absolute HTTP(S) original URL under `/v1/<canonical SHA-256>.webp` or `.png`. They reject credentials, queries, fragments, unknown variants and derivative URLs. They preserve the original origin for custom image domains and make no network request.
+
+## Signed webhooks
+
+Register a public HTTPS receiver with `await client.CreateWebhookAsync(url)`. Save the returned webhook as `hook` and store its one-time secret in a secret manager. Set up the receiver before you call `await client.VerifyWebhookAsync(hook.Id)` to request a challenge.
+
+Verify each POST with `RenderClient.VerifyWebhook(secret, id, timestamp, signature, rawBody)` before you parse or change the body. Reject invalid signatures and timestamps more than five minutes from the current time. For a verified `webhook.challenge`, return HTTP 200 with the exact nonce as plain text. Once the endpoint is active, submit without polling.
+
+```csharp
+var render = await client.CreateAsync(new RenderRequest
+{
+    InspectUrl = inspectUrl,
+    WebhookId = hook.Id
+});
+```
+
+Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
+
+Pass the current revision to `UpdateWebhookAsync`. Use `ListWebhookDeliveriesAsync` and `GetWebhookDeliveryAsync` to inspect attempts, `RetryWebhookDeliveryAsync` to retry a failure and `GetWebhookInsightsAsync` for hourly metrics. Read `id`, `timestamp` and `signature` from the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers respectively. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.

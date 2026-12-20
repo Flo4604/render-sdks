@@ -31,6 +31,7 @@ from .models import (
     render_error,
 )
 from .telemetry import DEFAULT_SAMPLE_RATE, IDENTITY, Call, Reporter, sample_rate
+from .webhooks import Webhooks, hook_id
 
 T = TypeVar("T")
 _VIEWS: tuple[View, ...] = ("preview", "front", "back")
@@ -82,6 +83,7 @@ def _submission(
     appearance: Appearance | None,
     framing: Framing | None,
     retention_seconds: Retention,
+    webhook_id: str | None,
 ) -> tuple[dict[str, object], _Context, tuple[View, ...]]:
     if not isinstance(inspect_url, str) or not 1 <= len(inspect_url) <= 32768:
         raise ValueError("inspect_url must contain 1 to 32768 characters")
@@ -108,6 +110,8 @@ def _submission(
     body: dict[str, object] = {
         "inspectUrl": inspect_url, "views": list(requested), "format": format
     }
+    if webhook_id is not None:
+        body["webhookId"] = hook_id(webhook_id)
     if stat_trak is not None:
         body["statTrak"] = stat_trak
     if appearance is not None:
@@ -182,6 +186,7 @@ class RenderClient:
         self._reporter = None if rate is None else Reporter(self._http, rate)
         self._inflight = 0
         self.renders = Renders(self)
+        self.webhooks = Webhooks(self._http)
 
     async def __aenter__(self) -> Self:
         return self
@@ -398,6 +403,7 @@ class RenderClient:
         stat_trak: int | None = None,
         appearance: Appearance | None = None,
         framing: Framing | None = None,
+        webhook_id: str | None = None,
         retention_seconds: Retention = _KEY_DEFAULT,
         timeout: float = 120,
         idempotency_key: str | None = None,
@@ -416,6 +422,7 @@ class RenderClient:
             appearance,
             framing,
             retention_seconds,
+            webhook_id,
         )
 
         async def run(call: Call) -> Images:
@@ -446,6 +453,7 @@ class Renders:
         stat_trak: int | None = None,
         appearance: Appearance | None = None,
         framing: Framing | None = None,
+        webhook_id: str | None = None,
         retention_seconds: Retention = _KEY_DEFAULT,
         timeout: float = 120,
         idempotency_key: str | None = None,
@@ -465,6 +473,7 @@ class Renders:
             appearance,
             framing,
             retention_seconds,
+            webhook_id,
         )
         return await self._client._observe(
             "create",

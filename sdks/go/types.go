@@ -61,6 +61,7 @@ const (
 
 // RenderRequest defaults to all three views in lossless WebP.
 type RenderRequest struct {
+	WebhookID  string `json:"webhookId,omitempty"`
 	InspectURL string `json:"inspectUrl"`
 	Views      []View `json:"views,omitempty"`
 	Format     Format `json:"format,omitempty"`

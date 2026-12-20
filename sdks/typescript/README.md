@@ -165,3 +165,17 @@ async function showZoom(element: HTMLImageElement, original: string) {
 ```
 
 Keep the original URL for an explicit lossless download. It is separate from the smaller display images.
+
+## Signed webhooks
+
+Register a public HTTPS receiver with `await client.webhooks.create(url)`. Save the returned webhook as `hook` and store its one-time secret in a secret manager. Set up the receiver before you call `await client.webhooks.verify(hook.id)` to request a challenge.
+
+Verify each POST with `await verifyWebhook(secret, request.headers, new Uint8Array(await request.arrayBuffer()))` before you parse or change the body. Reject invalid signatures and timestamps more than five minutes from the current time. For a verified `webhook.challenge`, return HTTP 200 with the exact nonce as plain text. Once the endpoint is active, submit without polling.
+
+```ts
+const render = await client.renders.create({ inspectUrl, webhookId: hook.id });
+```
+
+Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
+
+Use one webhook ID per request in `renders.batch`. Use `client.webhooks.update(hook.id, hook.revision, { action: 'pause' })` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verifyWebhook` from `@medalbot/render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.

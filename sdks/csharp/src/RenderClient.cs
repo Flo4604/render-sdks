@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace Medalbot.Render;
 
-public sealed class RenderClient : IDisposable
+public sealed partial class RenderClient : IDisposable
 {
     private readonly HttpClient http;
     private readonly TimeSpan timeout;
@@ -160,6 +160,7 @@ public sealed class RenderClient : IDisposable
         ArgumentNullException.ThrowIfNull(request);
         if (string.IsNullOrWhiteSpace(request.InspectUrl) || request.InspectUrl.Length > 32768)
             throw new ArgumentException("InspectUrl must contain 1 to 32768 characters", nameof(request));
+        if (request.WebhookId is not null) ValidateHook(request.WebhookId);
         if (request.Format is { } format && !Enum.IsDefined(format))
             throw new ArgumentException("Unknown image format", nameof(request));
         if (request.Appearance is { } appearance && !Enum.IsDefined(appearance))

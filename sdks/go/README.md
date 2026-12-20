@@ -5,7 +5,7 @@
 The module uses Go 1.22 or later and has no external dependencies. Install the public module:
 
 ```bash
-go get github.com/Flo4604/render-sdks/sdks/go@v0.1.8
+go get github.com/Flo4604/render-sdks/sdks/go@v0.2.0
 ```
 
 ```go
@@ -181,3 +181,23 @@ Use `render.Small`, `render.Card`, or `render.Zoom` as the variant.
 The public recipes trim transparent padding, treating alpha values above 8 as visible. `small` fits within 500×220 at WebP quality 85, `card` fits within 1000×440 at quality 90, and `zoom` keeps the cropped native dimensions at quality 95. Resizing preserves the aspect ratio and never enlarges the image. The original lossless image stays unchanged.
 
 Helpers accept an absolute HTTP(S) original URL under `/v1/<canonical SHA-256>.webp` or `.png`. They reject credentials, queries, fragments, unknown variants and derivative URLs. They preserve the original origin for custom image domains and make no network request.
+
+## Signed webhooks
+
+Register a public HTTPS receiver with `client.CreateWebhook(ctx, url)`. Save the returned webhook as `hook` and store its one-time secret in a secret manager. Set up the receiver before you call `client.VerifyWebhook(ctx, hook.ID)` to request a challenge.
+
+Verify each POST with `render.VerifyWebhook(secret, r.Header, rawBody)` before you parse or change the body. Reject invalid signatures and timestamps more than five minutes from the current time. For a verified `webhook.challenge`, return HTTP 200 with the exact nonce as plain text. Once the endpoint is active, submit without polling.
+
+```go
+result, err := client.Create(ctx, render.RenderRequest{
+    InspectURL: inspectURL,
+    WebhookID: hook.ID,
+})
+if err != nil {
+    return err
+}
+```
+
+Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
+
+Pass the current revision to `UpdateWebhook`. Use `ListWebhookDeliveries` and `GetWebhookDelivery` to inspect attempts, `RetryWebhookDelivery` to retry a failure and `WebhookInsights` for hourly metrics. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.

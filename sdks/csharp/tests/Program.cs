@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Net;
 using System.Net.Sockets;
 using System.Net.Http.Headers;
@@ -23,6 +24,49 @@ async Task<T> Throws<T>(Func<Task> action) where T : Exception
     try { await action(); } catch (T error) { return error; }
     throw new Exception($"Expected {typeof(T).Name}");
 }
+
+tests.Add(("verify challenge during rotation and reject stale or altered bytes", async () =>
+{
+    var body = Encoding.UTF8.GetBytes("""{"id":"evt_36dece34-71d2-485f-88bd-5ecc62753f41","type":"webhook.challenge","version":1,"occurredAt":"2026-01-01T00:00:00Z","data":{"nonce":"hello"}}""");
+    const string eventId = "evt_36dece34-71d2-485f-88bd-5ecc62753f41";
+    var key = new byte[32];
+    var secret = "whsec_" + Convert.ToBase64String(key);
+    WebhookEvent Verify(byte[] received, int age)
+    {
+        var stamp = (DateTimeOffset.UtcNow.ToUnixTimeSeconds() - age).ToString();
+        var input = Encoding.ASCII.GetBytes($"{eventId}.{stamp}.").Concat(body).ToArray();
+        var digest = HMACSHA256.HashData(key, input);
+        var signature = $"v1,{Convert.ToBase64String(key)} v1,{Convert.ToBase64String(digest)}";
+        return RenderClient.VerifyWebhook(secret, eventId, stamp, signature, received);
+    }
+
+    Equal("hello", Verify(body, 0).Data.Nonce);
+    await Throws<CryptographicException>(() => Task.FromResult(Verify(body[..^1], 0)));
+    await Throws<CryptographicException>(() => Task.FromResult(Verify(body, 350)));
+}));
+
+tests.Add(("send webhook ID on admission and quote the revision on edit", async () =>
+{
+    var hook = "wh_" + new string('a', 32);
+    using var handler = new MockHandler(async (message, _) =>
+    {
+        using var body = JsonDocument.Parse(await message.Content!.ReadAsStringAsync());
+        if (message.Method == HttpMethod.Patch)
+        {
+            Equal("/v1/webhooks/" + hook, message.RequestUri!.AbsolutePath);
+            Equal("\"2\"", message.Headers.IfMatch.Single().Tag);
+            Equal("pause", body.RootElement.GetProperty("action").GetString());
+            return Response(Envelope(new { id = hook, state = "paused", revision = 3 }));
+        }
+
+        Equal(hook, body.RootElement.GetProperty("webhookId").GetString());
+        return Response(Queued());
+    });
+    using var client = Client(handler);
+    await client.CreateAsync(request with { WebhookId = hook });
+    var updated = await client.UpdateWebhookAsync(hook, 2, new(Action: "pause"));
+    Equal(3, updated.Revision);
+}));
 
 tests.Add(("media URL helpers preserve origins and select fixed recipes", () =>
 {

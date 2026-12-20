@@ -248,6 +248,9 @@ func validateInput(input RenderRequest) error {
 	if input.Appearance != "" && input.Appearance != AppearanceDefault && input.Appearance != AppearancePattern {
 		return invalidInput("Appearance must be default or pattern")
 	}
+	if input.WebhookID != "" && !hookID.MatchString(input.WebhookID) {
+		return invalidInput("Invalid webhook ID")
+	}
 	if input.Framing != "" && input.Framing != FramingAuto && input.Framing != FramingCharm && input.Framing != FramingStandard {
 		return invalidInput("Framing must be auto, charm or standard")
 	}

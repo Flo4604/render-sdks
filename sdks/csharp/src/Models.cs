@@ -11,6 +11,7 @@ public enum RenderStatus { Queued, Rendering, Processing, Completed, Failed }
 
 public sealed record RenderRequest
 {
+    public string? WebhookId { get; init; }
     public required string InspectUrl { get; init; }
     public IReadOnlyList<RenderView>? Views { get; init; }
     public ImageFormat? Format { get; init; }

@@ -1,5 +1,9 @@
 # Changes
 
+## Signed render webhooks in 0.2.0
+
+TypeScript, Python, Go and C# now support per-render webhooks. Each client can manage endpoints, rotate secrets, verify signed callbacks, inspect delivery attempts, retry failed deliveries and read hourly metrics. TypeScript also accepts a different webhook for each batch item. Existing polling calls still work.
+
 ## Framing
 
 | SDK | Version |

@@ -13,6 +13,7 @@ export const RenderId = z
   .regex(/^rnd_(?:[0-7][0-9A-HJKMNP-TV-Z]{25}|[a-f0-9]{32})$/)
   .brand<"RenderId">();
 export const RenderRequest = z.strictObject({
+  webhookId: z.string().regex(/^wh_[a-f0-9]{32}$/).optional(),
   inspectUrl: z.string().min(1).max(32768),
   views: z
     .array(View)

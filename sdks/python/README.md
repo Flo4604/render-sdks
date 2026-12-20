@@ -168,3 +168,17 @@ zoom = image_url(images["front"], "zoom")
 The public recipes trim transparent padding, treating alpha values above 8 as visible. `small` fits within 500×220 at WebP quality 85, `card` fits within 1000×440 at quality 90, and `zoom` keeps the cropped native dimensions at quality 95. Resizing preserves the aspect ratio and never enlarges the image. The original lossless image stays unchanged.
 
 Helpers accept an absolute HTTP(S) original URL under `/v1/<canonical SHA-256>.webp` or `.png`. They reject credentials, queries, fragments, unknown variants and derivative URLs. They preserve the original origin for custom image domains and make no network request.
+
+## Signed webhooks
+
+Register a public HTTPS receiver with `await client.webhooks.create(url)`. Save the returned webhook as `hook` and store its one-time secret in a secret manager. Set up the receiver before you call `await client.webhooks.verify(hook.id)` to request a challenge.
+
+Verify each POST with `verify_webhook(secret, headers, raw_body)` before you parse or change the body. Reject invalid signatures and timestamps more than five minutes from the current time. For a verified `webhook.challenge`, return HTTP 200 with the exact nonce as plain text. Once the endpoint is active, submit without polling.
+
+```python
+render = await client.renders.create(inspect_url=inspect_url, webhook_id=hook.id)
+```
+
+Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
+
+Use `await client.webhooks.update(hook.id, hook.revision, action="pause")` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verify_webhook` from `medalbot_render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.
