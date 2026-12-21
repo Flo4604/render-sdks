@@ -34,3 +34,16 @@ gh workflow run publish-registries.yml --repo Flo4604/skin-img -f version=python
 To retry npm or NuGet after a policy change, dispatch the matching public workflow with the existing release tag. Select the npm input when dispatching the npm workflow. NuGet also needs the `NUGET_USER` repository variable set to the profile username of the policy creator.
 
 Never add long-lived registry tokens. Verify a fresh installation from the registry before reporting publication as complete.
+
+## React viewer
+
+The React adapter lives in `sdks/viewer`. The npm package includes the compiled viewer in `dist`. To test the adapter from a checkout, restore the runtime for that version first.
+
+```sh
+cd sdks/viewer
+npm ci
+version=$(node -p "require('./package.json').version")
+archive=$(npm pack "@floatframe/viewer@$version" --ignore-scripts --silent)
+tar -xzf "$archive" --strip-components=1 package/dist
+npm test
+```

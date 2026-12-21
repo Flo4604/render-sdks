@@ -1,0 +1,46 @@
+{
+  "name": "@floatframe/viewer",
+  "description": "Interactive 3D Counter-Strike 2 skin viewer for React and WebGPU",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "dist",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "homepage": "https://floatframe.gg/viewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Flo4604/render-sdks.git",
+    "directory": "sdks/viewer"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "nuqs": "2.10.2",
+    "sonner": "2.0.8"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
