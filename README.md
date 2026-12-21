@@ -8,13 +8,13 @@ All SDK source, tests, and package builds live here. The render service and nati
 
 | Language | Source and guide | Install |
 | --- | --- | --- |
-| TypeScript | [sdks/typescript](sdks/typescript) | `npm install @medalbot/render` |
+| TypeScript | [sdks/typescript](sdks/typescript) | `npm install @floatframe/render` |
 | Python | [sdks/python](sdks/python) | `pip install medalbot-render` |
 | Go | [sdks/go](sdks/go) | `go get github.com/Flo4604/render-sdks/sdks/go@v0.2.1` |
 | C# | [sdks/csharp](sdks/csharp) | `dotnet add package Medalbot.Render` |
 
 ```ts
-import { RenderClient } from '@medalbot/render';
+import { RenderClient } from '@floatframe/render';
 
 const client = new RenderClient({ apiKey: process.env.RENDER_API_KEY! });
 const images = await client.render({ inspectUrl });

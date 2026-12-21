@@ -52,7 +52,7 @@ if (language === "typescript") {
   run("npm", ["pack", "--ignore-scripts", "--pack-destination", assets]);
   const members = run(
     "tar",
-    ["-tzf", join(assets, `medalbot-render-${version}.tgz`)],
+    ["-tzf", join(assets, `floatframe-render-${version}.tgz`)],
     root,
     true,
   )

@@ -3,11 +3,11 @@
 Await `client.render()` to get image URLs. Cache hits and new renders return the same image map. The SDK submits the request, waits for completion and handles transient transport retries.
 
 ```bash
-npm install @medalbot/render
+npm install @floatframe/render
 ```
 
 ```ts
-import { RenderClient } from '@medalbot/render';
+import { RenderClient } from '@floatframe/render';
 
 const client = new RenderClient({ apiKey });
 const images = await client.render({ inspectUrl });
@@ -126,7 +126,7 @@ A render with a retention carries ``retainUntil`` when links are on. After that 
 ## Image delivery
 
 ```ts
-import { imageUrl } from "@medalbot/render";
+import { imageUrl } from "@floatframe/render";
 
 const card = imageUrl(images.front, "card");
 const zoom = imageUrl(images.front, "zoom");
@@ -178,4 +178,4 @@ const render = await client.renders.create({ inspectUrl, webhookId: hook.id });
 
 Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
 
-Use one webhook ID per request in `renders.batch`. Use `client.webhooks.update(hook.id, hook.revision, { action: 'pause' })` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verifyWebhook` from `@medalbot/render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.
+Use one webhook ID per request in `renders.batch`. Use `client.webhooks.update(hook.id, hook.revision, { action: 'pause' })` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verifyWebhook` from `@floatframe/render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.

@@ -1,5 +1,9 @@
 # Changes
 
+## TypeScript package name in 0.2.2
+
+Install `@floatframe/render` and update your imports. The client API and keys stay the same. Existing applications can keep using `@medalbot/render@0.2.1`.
+
 ## FloatFrame API in 0.2.1
 
 TypeScript, Python, Go and C# now use `https://api.floatframe.gg` by default. Existing keys and clients that use `https://render.medalbot.cc` continue to work.
