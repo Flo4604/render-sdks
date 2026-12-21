@@ -5,7 +5,7 @@
 The module uses Go 1.22 or later and has no external dependencies. Install the public module:
 
 ```bash
-go get github.com/Flo4604/render-sdks/sdks/go@v0.2.0
+go get github.com/Flo4604/render-sdks/sdks/go@v0.2.1
 ```
 
 ```go
@@ -32,7 +32,7 @@ if err != nil {
 fmt.Println(images[render.Front])
 ```
 
-Use an existing `context.Context` as `ctx`, or pass `context.Background()`. The default API URL is `https://render.medalbot.cc`. Omit `Views` for preview, front, and back. Omit `Format` for lossless WebP. To request one PNG:
+Use an existing `context.Context` as `ctx`, or pass `context.Background()`. The default API URL is `https://api.floatframe.gg`. Omit `Views` for preview, front, and back. Omit `Format` for lossless WebP. To request one PNG:
 
 ```go
 images, err := client.Render(ctx, render.RenderRequest{

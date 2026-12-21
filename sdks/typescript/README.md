@@ -17,7 +17,7 @@ console.log(images.front);
 console.log(images.back);
 ```
 
-The default API URL is `https://render.medalbot.cc`. Supply `baseUrl` for local development. The package includes its public protocol types and has no private workspace dependencies.
+The default API URL is `https://api.floatframe.gg`. Supply `baseUrl` for local development. The package includes its public protocol types and has no private workspace dependencies.
 
 ## Telemetry
 

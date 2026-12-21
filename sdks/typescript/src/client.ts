@@ -94,7 +94,7 @@ export class RenderClient {
   private inflight = 0;
   constructor(private readonly options: ClientOptions) {
     this.fetcher = options.fetch ?? fetch;
-    this.baseUrl = (options.baseUrl ?? "https://render.medalbot.cc").replace(
+    this.baseUrl = (options.baseUrl ?? "https://api.floatframe.gg").replace(
       /\/$/,
       "",
     );

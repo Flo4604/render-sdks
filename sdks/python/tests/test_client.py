@@ -39,7 +39,7 @@ async def test_cached_and_queued_have_same_result():
     assert len(calls) == 3
     assert calls[0].headers["Prefer"] == "wait=10"
     assert calls[0].headers["Authorization"] == "Bearer test"
-    assert calls[0].url == "https://render.medalbot.cc/v1/renders"
+    assert calls[0].url == "https://api.floatframe.gg/v1/renders"
     assert calls[1].method == "GET"
     assert json.loads(calls[0].content) == {
         "inspectUrl": "steam://example",

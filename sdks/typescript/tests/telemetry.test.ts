@@ -11,7 +11,7 @@ const envelope = (data: unknown) => ({
   meta: { requestId: "req_fixture" },
   data,
 });
-const base = { baseUrl: "https://render.medalbot.cc", apiKey: "fixture" };
+const base = { baseUrl: "https://api.floatframe.gg", apiKey: "fixture" };
 
 type Sent = { url: string; headers: Headers; body: string | undefined };
 

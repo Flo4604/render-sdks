@@ -159,7 +159,7 @@ class RenderClient:
         self,
         *,
         api_key: str,
-        base_url: str = "https://render.medalbot.cc",
+        base_url: str = "https://api.floatframe.gg",
         transport: httpx.AsyncBaseTransport | None = None,
         telemetry: bool = True,
         telemetry_sample_rate: float = DEFAULT_SAMPLE_RATE,

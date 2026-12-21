@@ -102,7 +102,7 @@ tests.Add(("cached result returns images with the public wire format", async () 
     using var handler = new MockHandler(async (message, _) =>
     {
         Equal(HttpMethod.Post, message.Method);
-        Equal("https://render.medalbot.cc/v1/renders", message.RequestUri!.ToString());
+        Equal("https://api.floatframe.gg/v1/renders", message.RequestUri!.ToString());
         Equal("Bearer test-key", message.Headers.Authorization!.ToString());
         Equal("wait=10", message.Headers.GetValues("Prefer").Single());
         Equal("test-admission", message.Headers.GetValues("Idempotency-Key").Single());
@@ -804,7 +804,7 @@ tests.Add(("delete sends DELETE and accepts an empty 204", async () =>
     using var handler = new MockHandler((message, _) =>
     {
         Equal(HttpMethod.Delete, message.Method);
-        Equal($"https://render.medalbot.cc/v1/renders/{id}", message.RequestUri!.ToString());
+        Equal($"https://api.floatframe.gg/v1/renders/{id}", message.RequestUri!.ToString());
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent));
     });
     using var client = Client(handler);

@@ -3,7 +3,7 @@
 `RenderAsync` returns finished image URLs, whether the images are cached or need a new render. It handles submission, retries, and polling. The package targets .NET 8 or later and has no package dependencies.
 
 ```sh
-dotnet add package Medalbot.Render --version 0.2.0
+dotnet add package Medalbot.Render --version 0.2.1
 ```
 
 ```csharp
@@ -83,7 +83,7 @@ Resume with `await client.WaitAsync(error.RenderId)` when the render ID is avail
 
 ## Configuration and tests
 
-Pass `RenderClientOptions` to change `BaseUrl` or the default `Timeout`. The default URL is `https://render.medalbot.cc`. A custom `HttpMessageHandler` supports transport configuration and tests. The caller owns that handler and must disable automatic redirects. The default handler disables redirects.
+Pass `RenderClientOptions` to change `BaseUrl` or the default `Timeout`. The default URL is `https://api.floatframe.gg`. A custom `HttpMessageHandler` supports transport configuration and tests. The caller owns that handler and must disable automatic redirects. The default handler disables redirects.
 
 Run the protocol tests with `dotnet run --project tests/Medalbot.Render.Tests.csproj -c Release`. Build the package with `dotnet pack src/Medalbot.Render.csproj -c Release`.
 

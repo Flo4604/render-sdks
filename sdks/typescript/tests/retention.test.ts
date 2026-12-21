@@ -10,7 +10,7 @@ const id = "rnd_01ARZ3NDEKTSV4RRFFQ69G5FAV";
 const image = "https://img.medalbot.cc/v1/example.webp";
 const retainUntil = "2026-11-23T13:00:00.000Z";
 const config = {
-  baseUrl: "https://render.medalbot.cc",
+  baseUrl: "https://api.floatframe.gg",
   apiKey: "fixture",
   telemetry: false,
 } as const;
@@ -99,7 +99,7 @@ test("delete sends DELETE and accepts an empty 204", async () => {
   assert.equal(await client.renders.delete(id), undefined);
   assert.deepEqual(
     requests.map(({ method, url }) => [method, url]),
-    [["DELETE", `https://render.medalbot.cc/v1/renders/${id}`]],
+    [["DELETE", `https://api.floatframe.gg/v1/renders/${id}`]],
   );
 });
 

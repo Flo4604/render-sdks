@@ -18,7 +18,7 @@ const queued = {
   status: "queued",
 };
 const config = {
-  baseUrl: "https://render.medalbot.cc",
+  baseUrl: "https://api.floatframe.gg",
   apiKey: "fixture",
   telemetry: false,
 } as const;

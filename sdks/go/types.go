@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-const DefaultBaseURL = "https://render.medalbot.cc"
+const DefaultBaseURL = "https://api.floatframe.gg"
 
 // Config configures a reusable client. Zero timeout uses 120 seconds per operation.
 type Config struct {

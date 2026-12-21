@@ -26,7 +26,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Python 3.11 or newer is required. The default API URL is `https://render.medalbot.cc`. Set `base_url` to use another server. The client owns an HTTP connection pool. Use its async context manager or call `await client.aclose()`.
+Python 3.11 or newer is required. The default API URL is `https://api.floatframe.gg`. Set `base_url` to use another server. The client owns an HTTP connection pool. Use its async context manager or call `await client.aclose()`.
 
 ## Telemetry
 

@@ -85,7 +85,7 @@ public sealed record RenderState(string Id, RenderStatus Status, RenderImages? I
 
 public sealed record RenderClientOptions
 {
-    public Uri BaseUrl { get; init; } = new("https://render.medalbot.cc");
+    public Uri BaseUrl { get; init; } = new("https://api.floatframe.gg");
     public TimeSpan Timeout { get; init; } = TimeSpan.FromMinutes(2);
     // Call timings sent to the API. False turns them off; MEDALBOT_TELEMETRY=0 does the same
     // for every client in the process.

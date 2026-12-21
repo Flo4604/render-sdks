@@ -8,7 +8,7 @@ const image = "https://img.medalbot.cc/v1/example.webp";
 const link =
   "https://img.medalbot.cc/r/v1/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 const config = {
-  baseUrl: "https://render.medalbot.cc",
+  baseUrl: "https://api.floatframe.gg",
   apiKey: "fixture",
   telemetry: false,
 } as const;
