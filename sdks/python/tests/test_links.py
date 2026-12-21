@@ -1,9 +1,9 @@
 import httpx
 import pytest
 
-from medalbot_render import CompletedRender, PendingRender, RenderClient, RenderError
-from medalbot_render.client import _Context
-from medalbot_render.telemetry import Call
+from floatframe_render import CompletedRender, PendingRender, RenderClient, RenderError
+from floatframe_render.client import _Context
+from floatframe_render.telemetry import Call
 
 ID = "rnd_01ARZ3NDEKTSV4RRFFQ69G5FAV"
 IMAGE = "https://img.medalbot.cc/v1/example.webp"
@@ -68,7 +68,7 @@ async def test_render_completes_on_images_not_links(monkeypatch):
     async def no_sleep(_):
         return None
 
-    monkeypatch.setattr("medalbot_render.client.asyncio.sleep", no_sleep)
+    monkeypatch.setattr("floatframe_render.client.asyncio.sleep", no_sleep)
     async with client_for(handler) as client:
         images = await client.render(inspect_url="steam://x", views=["front"])
     assert images == {"front": IMAGE}
@@ -114,7 +114,7 @@ async def test_render_links_unavailable_retries(monkeypatch):
     async def record_sleep(delay):
         delays.append(delay)
 
-    monkeypatch.setattr("medalbot_render.client.asyncio.sleep", record_sleep)
+    monkeypatch.setattr("floatframe_render.client.asyncio.sleep", record_sleep)
     async with client_for(handler) as client:
         result = await client.renders.create(
             inspect_url="steam://x", links=True, idempotency_key="fixture-key"
@@ -134,7 +134,7 @@ async def test_render_links_unavailable_surfaces_after_retries(monkeypatch):
     async def no_sleep(_):
         return None
 
-    monkeypatch.setattr("medalbot_render.client.asyncio.sleep", no_sleep)
+    monkeypatch.setattr("floatframe_render.client.asyncio.sleep", no_sleep)
     async with client_for(handler) as client:
         with pytest.raises(RenderError) as caught:
             await client.renders.create(inspect_url="steam://x", links=True)

@@ -3,16 +3,16 @@
 `RenderAsync` returns finished image URLs, whether the images are cached or need a new render. It handles submission, retries, and polling. The package targets .NET 8 or later and has no package dependencies.
 
 ```sh
-dotnet add package Medalbot.Render --version 0.2.1
+dotnet add package FloatFrame.Render --version 0.2.2
 ```
 
 ```csharp
-using Medalbot.Render;
+using FloatFrame.Render;
 
 using var client = new RenderClient(Environment.GetEnvironmentVariable("RENDER_API_KEY")!);
 var images = await client.RenderAsync(new RenderRequest
 {
-    InspectUrl = inspectUrl,
+    InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!,
     Views = [RenderView.Front, RenderView.Back],
 });
 Console.WriteLine(images.Front);
@@ -35,7 +35,7 @@ Each report covers one call: time to first byte, total time, the API's own `Serv
 
 Every request also names the SDK in `User-Agent` and `X-Medalbot-SDK` and carries a W3C `traceparent`, whether telemetry is on or off, so a support request can quote one call's trace.
 
-For a StatTrak weapon, use `new RenderRequest { InspectUrl = inspectUrl, StatTrak = 1337 }` to override the kill counter in the image. The integer range is 0 to 999999; zero is an explicit override. Leave `StatTrak` null to preserve the inspected counter. This only changes the render, never the Steam item. A weapon without StatTrak returns `stat_trak_unavailable`.
+For a StatTrak weapon, use `new RenderRequest { InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!, StatTrak = 1337 }` to override the kill counter in the image. The integer range is 0 to 999999; zero is an explicit override. Leave `StatTrak` null to preserve the inspected counter. This only changes the render, never the Steam item. A weapon without StatTrak returns `stat_trak_unavailable`.
 
 Leave `Appearance` null to keep the original lighting, or set `RenderAppearance.Default` explicitly. To request pattern lighting:
 
@@ -54,7 +54,7 @@ The server supports pattern appearance for AK-47 preview, front, and back images
 ```csharp
 var images = await client.RenderAsync(new RenderRequest
 {
-    InspectUrl = inspectUrl,
+    InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!,
     Framing = RenderFraming.Charm,
 });
 ```
@@ -85,7 +85,7 @@ Resume with `await client.WaitAsync(error.RenderId)` when the render ID is avail
 
 Pass `RenderClientOptions` to change `BaseUrl` or the default `Timeout`. The default URL is `https://api.floatframe.gg`. A custom `HttpMessageHandler` supports transport configuration and tests. The caller owns that handler and must disable automatic redirects. The default handler disables redirects.
 
-Run the protocol tests with `dotnet run --project tests/Medalbot.Render.Tests.csproj -c Release`. Build the package with `dotnet pack src/Medalbot.Render.csproj -c Release`.
+Run the protocol tests with `dotnet run --project tests/FloatFrame.Render.Tests.csproj -c Release`. Build the package with `dotnet pack src/FloatFrame.Render.csproj -c Release`.
 
 ## Post the link early
 
@@ -93,7 +93,7 @@ A bot can post an image link before the render finishes. Submit with `CreateAsyn
 
 ```csharp
 var state = await client.CreateAsync(
-    new RenderRequest { InspectUrl = inspectUrl, Views = [RenderView.Front] },
+    new RenderRequest { InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!, Views = [RenderView.Front] },
     new RenderOptions { Links = true, IdempotencyKey = "listing-123-front-v1" });
 if (state.Links?.Front is { } link)
 {
@@ -112,7 +112,7 @@ The API keeps a render's images forever unless you ask otherwise. If you store t
 ```csharp
 var render = await client.CreateAsync(new RenderRequest
 {
-    InspectUrl = inspectUrl,
+    InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!,
     Retention = RenderRetention.For(TimeSpan.FromHours(1)),
 }, new RenderOptions { Links = true });
 var images = await client.WaitAsync(render.Id);
@@ -144,7 +144,7 @@ Verify each POST with `RenderClient.VerifyWebhook(secret, id, timestamp, signatu
 ```csharp
 var render = await client.CreateAsync(new RenderRequest
 {
-    InspectUrl = inspectUrl,
+    InspectUrl = Environment.GetEnvironmentVariable("INSPECT_URL")!,
     WebhookId = hook.Id
 });
 ```

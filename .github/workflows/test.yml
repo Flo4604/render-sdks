@@ -55,5 +55,5 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet run --project tests/Medalbot.Render.Tests.csproj -c Release
-      - run: dotnet pack src/Medalbot.Render.csproj -c Release
+      - run: dotnet run --project tests/FloatFrame.Render.Tests.csproj -c Release
+      - run: dotnet pack src/FloatFrame.Render.csproj -c Release

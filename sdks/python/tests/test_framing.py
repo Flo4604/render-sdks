@@ -4,7 +4,7 @@ from typing import get_args
 import httpx
 import pytest
 
-from medalbot_render import Framing, RenderClient
+from floatframe_render import Framing, RenderClient
 
 
 def test_framing_type_is_exported():

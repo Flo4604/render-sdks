@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
-namespace Medalbot.Render;
+namespace FloatFrame.Render;
 
 public sealed partial class RenderClient : IDisposable
 {

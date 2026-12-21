@@ -33,7 +33,7 @@ jobs:
           NUGET_USER: ${{ vars.NUGET_USER }}
         run: |
           [[ "$RELEASE" =~ ^csharp/v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh release download "$RELEASE" --repo "$REPOSITORY" --pattern 'Medalbot.Render.*.nupkg' --pattern SHA256SUMS
+          gh release download "$RELEASE" --repo "$REPOSITORY" --pattern 'FloatFrame.Render.*.nupkg' --pattern SHA256SUMS
           sha256sum --ignore-missing --check SHA256SUMS
           test -n "$NUGET_USER" || { echo 'Set the NUGET_USER repository variable to your NuGet profile username after creating the trusted publisher policy.'; exit 1; }
       - name: Obtain a short-lived NuGet credential

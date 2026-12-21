@@ -1,0 +1,33 @@
+name: Publish Python SDK to PyPI
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing Python release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'python/v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify the release wheel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ github.event.release.tag_name || inputs.version }}
+        run: |
+          [[ "$RELEASE" =~ ^python/v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir dist
+          cd dist
+          gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --pattern "floatframe_render-${RELEASE#python/v}-py3-none-any.whl" --pattern SHA256SUMS
+          sha256sum --check SHA256SUMS
+          rm SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@release/v1

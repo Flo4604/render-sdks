@@ -27,7 +27,7 @@ from typing import Any
 import httpx
 
 try:
-    VERSION = _package_version("medalbot-render")
+    VERSION = _package_version("floatframe-render")
 except PackageNotFoundError:  # pragma: no cover - only outside an installed package
     VERSION = "0.0.0"
 
@@ -35,7 +35,7 @@ _RUNTIME = f"{platform.python_implementation().lower()}/{platform.python_version
 _OS = re.sub(r"[^a-z0-9_]", "_", sys.platform.lower())[:24]
 
 IDENTITY = {
-    "User-Agent": f"medalbot-render-python/{VERSION} ({_RUNTIME}; {_OS})",
+    "User-Agent": f"floatframe-render-python/{VERSION} ({_RUNTIME}; {_OS})",
     "X-Medalbot-SDK": f"python/{VERSION}",
 }
 

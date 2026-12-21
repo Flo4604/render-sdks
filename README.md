@@ -1,4 +1,4 @@
-# Medalbot Render SDKs
+# FloatFrame Render SDKs
 
 Official clients for `https://api.floatframe.gg`. Await a render call to receive public image URLs, whether the request hits the cache or requires a new render. The SDKs handle polling and retries.
 
@@ -9,9 +9,9 @@ All SDK source, tests, and package builds live here. The render service and nati
 | Language | Source and guide | Install |
 | --- | --- | --- |
 | TypeScript | [sdks/typescript](sdks/typescript) | `npm install @floatframe/render` |
-| Python | [sdks/python](sdks/python) | `pip install medalbot-render` |
+| Python | [sdks/python](sdks/python) | `pip install floatframe-render` |
 | Go | [sdks/go](sdks/go) | `go get github.com/Flo4604/render-sdks/sdks/go@v0.2.1` |
-| C# | [sdks/csharp](sdks/csharp) | `dotnet add package Medalbot.Render` |
+| C# | [sdks/csharp](sdks/csharp) | `dotnet add package FloatFrame.Render` |
 
 ```ts
 import { RenderClient } from '@floatframe/render';

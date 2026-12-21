@@ -1,6 +1,6 @@
 import pytest
 
-from medalbot_render import image_url
+from floatframe_render import image_url
 
 HASH = "A" * 43
 ORIGINAL = f"https://img.medalbot.cc/v1/{HASH}.webp"

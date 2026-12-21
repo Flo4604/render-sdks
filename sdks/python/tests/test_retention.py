@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 import httpx
 import pytest
 
-from medalbot_render import (
+from floatframe_render import (
     CompletedRender,
     FailedRender,
     RenderClient,

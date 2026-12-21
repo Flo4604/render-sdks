@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from medalbot_render import RenderClient
+from floatframe_render import RenderClient
 
 
 @pytest.mark.parametrize("counter", [None, 0, 1337, 999999])

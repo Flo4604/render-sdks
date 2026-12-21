@@ -35,7 +35,7 @@ else if (language === "python")
   )?.[1];
 else if (language === "csharp")
   version = (
-    await readFile(join(source, "src/Medalbot.Render.csproj"), "utf8")
+    await readFile(join(source, "src/FloatFrame.Render.csproj"), "utf8")
   ).match(/<Version>([^<]+)<\/Version>/)?.[1];
 else version = (await readFile(join(source, "VERSION"), "utf8")).trim();
 if (!/^\d+\.\d+\.\d+$/.test(version))
@@ -82,7 +82,7 @@ if (language === "typescript") {
   run("uv", ["build", "--wheel", "--out-dir", assets]);
   const members = run(
     "unzip",
-    ["-Z1", join(assets, `medalbot_render-${version}-py3-none-any.whl`)],
+    ["-Z1", join(assets, `floatframe_render-${version}-py3-none-any.whl`)],
     root,
     true,
   )
@@ -91,10 +91,10 @@ if (language === "typescript") {
   if (
     members.some(
       (name) =>
-        !/^medalbot_render\/(__init__\.py|client\.py|models\.py|media\.py|telemetry\.py|webhooks\.py|py\.typed)$/.test(
+        !/^floatframe_render\/(__init__\.py|client\.py|models\.py|media\.py|telemetry\.py|webhooks\.py|py\.typed)$/.test(
           name,
         ) &&
-        !/^medalbot_render-[^/]+\.dist-info\/(METADATA|WHEEL|RECORD|licenses\/LICENSE)$/.test(
+        !/^floatframe_render-[^/]+\.dist-info\/(METADATA|WHEEL|RECORD|licenses\/LICENSE)$/.test(
           name,
         ),
     )
@@ -104,13 +104,13 @@ if (language === "typescript") {
   run("dotnet", [
     "run",
     "--project",
-    "tests/Medalbot.Render.Tests.csproj",
+    "tests/FloatFrame.Render.Tests.csproj",
     "-c",
     "Release",
   ]);
   run("dotnet", [
     "pack",
-    "src/Medalbot.Render.csproj",
+    "src/FloatFrame.Render.csproj",
     "-c",
     "Release",
     "--output",
@@ -118,7 +118,7 @@ if (language === "typescript") {
   ]);
   const members = run(
     "unzip",
-    ["-Z1", join(assets, `Medalbot.Render.${version}.nupkg`)],
+    ["-Z1", join(assets, `FloatFrame.Render.${version}.nupkg`)],
     root,
     true,
   )
@@ -126,8 +126,8 @@ if (language === "typescript") {
     .split("\n");
   const allowed = new Set([
     "_rels/.rels",
-    "Medalbot.Render.nuspec",
-    "lib/net8.0/Medalbot.Render.dll",
+    "FloatFrame.Render.nuspec",
+    "lib/net8.0/FloatFrame.Render.dll",
     "README.md",
     "[Content_Types].xml",
     "package/services/metadata/core-properties/nuget.psmdcp",

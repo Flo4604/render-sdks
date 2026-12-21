@@ -4,7 +4,7 @@ using System.Net.Sockets;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using Medalbot.Render;
+using FloatFrame.Render;
 
 const string id = "rnd_01ARZ3NDEKTSV4RRFFQ69G5FAV";
 const string front = "https://img.medalbot.cc/front.webp";
@@ -680,7 +680,7 @@ tests.Add(("every request names the SDK and carries one trace per call", async (
     var parents = new List<string>();
     foreach (var message in renders)
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(Header(message, "User-Agent"), $@"^medalbot-render-csharp/{expected} \(dotnet/[\d.]+; [a-z]+\)$"))
+        if (!System.Text.RegularExpressions.Regex.IsMatch(Header(message, "User-Agent"), $@"^floatframe-render-csharp/{expected} \(dotnet/[\d.]+; [a-z]+\)$"))
             throw new Exception($"User-Agent {Header(message, "User-Agent")}");
         Equal($"csharp/{expected}", Header(message, "X-Medalbot-SDK"));
         var parent = Header(message, "traceparent");

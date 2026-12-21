@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Medalbot.Render;
+namespace FloatFrame.Render;
 
 public sealed record Webhook(string Id, string Url, string State, int Revision, DateTimeOffset CreatedAt,
     DateTimeOffset UpdatedAt, DateTimeOffset? RetireAt, DateTimeOffset? LastSuccess, string? LastFailure, string? Secret)

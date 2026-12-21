@@ -5,19 +5,19 @@ Await `client.render()` to get finished image URLs. The SDK handles cached resul
 Install the public wheel:
 
 ```bash
-python -m pip install medalbot-render
+python -m pip install floatframe-render
 export RENDER_API_KEY="your-api-key"
 ```
 
 ```python
 import asyncio
 import os
-from medalbot_render import RenderClient
+from floatframe_render import RenderClient
 
 
 async def main():
     async with RenderClient(api_key=os.environ["RENDER_API_KEY"]) as client:
-        images = await client.render(inspect_url="steam://...")
+        images = await client.render(inspect_url=os.environ["INSPECT_URL"])
         print(images["preview"])
         print(images["front"])
         print(images["back"])
@@ -90,7 +90,7 @@ The initial request sends `Prefer: wait=10`. If the render is still pending, the
 Cancel the asyncio task to stop a local wait. Cancellation raises `asyncio.CancelledError`; shared GPU work continues. A local deadline raises `RenderError` with code `wait_timeout`. Other errors include `code`, `detail`, `render_id`, `request_id`, `idempotency_key`, and `status_code` where available.
 
 ```python
-from medalbot_render import RenderError
+from floatframe_render import RenderError
 
 try:
     images = await client.render(inspect_url=inspect_url, timeout=30)
@@ -159,7 +159,7 @@ A render with a retention carries ``retain_until`` when links are on. After that
 ## Image delivery
 
 ```python
-from medalbot_render import image_url
+from floatframe_render import image_url
 
 card = image_url(images["front"], "card")
 zoom = image_url(images["front"], "zoom")
@@ -181,4 +181,4 @@ render = await client.renders.create(inspect_url=inspect_url, webhook_id=hook.id
 
 Delivery is at least once with bounded retries. For `render.completed` and `render.failed`, store the event with a unique event ID. Return 204 after the write commits or the database confirms a duplicate. Keep IDs for seven days. Fetch the result with your API key and the render ID from the event.
 
-Use `await client.webhooks.update(hook.id, hook.revision, action="pause")` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verify_webhook` from `medalbot_render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.
+Use `await client.webhooks.update(hook.id, hook.revision, action="pause")` to pause delivery. The same client exposes `get`, `list`, `delete`, `rotate`, `test`, `deliveries`, `delivery`, `retry` and `insights`. Import `verify_webhook` from `floatframe_render`. Store the new secret after rotation or a URL change. Verify the endpoint again after a URL change.

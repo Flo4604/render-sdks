@@ -6,7 +6,7 @@ import time
 import httpx
 import pytest
 
-from medalbot_render import RenderClient, RenderError, verify_webhook
+from floatframe_render import RenderClient, RenderError, verify_webhook
 
 
 def test_challenge_rotation_freshness_and_raw_bytes():

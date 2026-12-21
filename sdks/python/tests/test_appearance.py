@@ -4,7 +4,7 @@ from typing import get_args
 import httpx
 import pytest
 
-from medalbot_render import Appearance, RenderClient, RenderError
+from floatframe_render import Appearance, RenderClient, RenderError
 
 
 def test_appearance_type_is_exported():

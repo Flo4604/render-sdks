@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Medalbot.Render;
+namespace FloatFrame.Render;
 
 public enum RenderView { Preview, Front, Back }
 public enum ImageFormat { Webp, Png }

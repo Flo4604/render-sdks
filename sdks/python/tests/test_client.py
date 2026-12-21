@@ -5,7 +5,7 @@ import time
 import httpx
 import pytest
 
-from medalbot_render import RenderClient, RenderError
+from floatframe_render import RenderClient, RenderError
 
 ID = "rnd_01ARZ3NDEKTSV4RRFFQ69G5FAV"
 URL = "https://img.medalbot.cc/example.webp"
@@ -277,7 +277,7 @@ async def test_retry_after_is_inside_total_deadline():
 
 
 async def test_transport_retries_are_bounded(monkeypatch):
-    monkeypatch.setattr("medalbot_render.client._retry_delay", lambda response, attempt: 0)
+    monkeypatch.setattr("floatframe_render.client._retry_delay", lambda response, attempt: 0)
     calls = []
 
     def handler(request):
@@ -371,7 +371,7 @@ def test_retry_after_supports_http_dates():
     from datetime import UTC, datetime, timedelta
     from email.utils import format_datetime
 
-    from medalbot_render.client import _retry_delay
+    from floatframe_render.client import _retry_delay
 
     date = format_datetime(datetime.now(UTC) + timedelta(seconds=5), usegmt=True)
     delay = _retry_delay(httpx.Response(429, headers={"Retry-After": date}), 0)

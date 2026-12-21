@@ -6,8 +6,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from medalbot_render import RenderClient, RenderError
-from medalbot_render.telemetry import VERSION
+from floatframe_render import RenderClient, RenderError
+from floatframe_render.telemetry import VERSION
 
 ID = "rnd_01ARZ3NDEKTSV4RRFFQ69G5FAV"
 URL = "https://img.medalbot.cc/example.webp"
@@ -76,7 +76,7 @@ async def test_every_request_names_the_sdk_and_carries_one_trace_per_call():
     requests = server.renders()
     for request in requests:
         assert re.fullmatch(
-            rf"medalbot-render-python/{re.escape(VERSION)} \([a-z]+/[\d.]+; [a-z0-9_]+\)",
+            rf"floatframe-render-python/{re.escape(VERSION)} \([a-z]+/[\d.]+; [a-z0-9_]+\)",
             request.headers["User-Agent"],
         )
         assert request.headers["X-Medalbot-SDK"] == f"python/{VERSION}"

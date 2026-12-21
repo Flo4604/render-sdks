@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Medalbot.Render;
+namespace FloatFrame.Render;
 
 public enum ImageVariant { Small, Card, Zoom }
 

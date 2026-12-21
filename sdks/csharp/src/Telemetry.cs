@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Medalbot.Render;
+namespace FloatFrame.Render;
 
 // Identification headers and call timings. Every request names the SDK and carries a W3C
 // traceparent whose trace id is fixed for one call. Unless RenderClientOptions.Telemetry is
@@ -22,7 +22,7 @@ internal static class Identity
         OperatingSystem.IsMacOS() ? "darwin" :
         OperatingSystem.IsLinux() ? "linux" :
         OperatingSystem.IsFreeBSD() ? "freebsd" : "unknown";
-    public static readonly string UserAgent = $"medalbot-render-csharp/{Version} ({Runtime}; {Os})";
+    public static readonly string UserAgent = $"floatframe-render-csharp/{Version} ({Runtime}; {Os})";
     public static readonly string SdkHeader = $"csharp/{Version}";
 
     private static string FormatVersion(Version? version) =>

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "medalbot-render"
-version = "0.2.1"
-description = "Async Python client for the Medalbot Render API"
+name = "floatframe-render"
+version = "0.2.2"
+description = "Async Python client for the FloatFrame Render API"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -30,4 +30,4 @@ files = ["src"]
 target-version = "py311"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/medalbot_render"]
+packages = ["src/floatframe_render"]
