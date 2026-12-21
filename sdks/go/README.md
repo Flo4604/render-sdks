@@ -9,36 +9,42 @@ go get github.com/Flo4604/render-sdks/sdks/go@v0.2.1
 ```
 
 ```go
-import (
-    "fmt"
-    "os"
+package main
 
-    render "github.com/Flo4604/render-sdks/sdks/go"
+import (
+	"context"
+	"fmt"
+	"os"
+
+	render "github.com/Flo4604/render-sdks/sdks/go"
 )
 
-client, err := render.NewClient(render.Config{
-    APIKey: os.Getenv("RENDER_API_KEY"),
-})
-if err != nil {
-    return err
-}
+func main() {
+	ctx := context.Background()
+	client, err := render.NewClient(render.Config{
+		APIKey: os.Getenv("RENDER_API_KEY"),
+	})
+	if err != nil {
+		panic(err)
+	}
 
-images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: "steam://...",
-})
-if err != nil {
-    return err
+	images, err := client.Render(ctx, render.RenderRequest{
+		InspectURL: os.Getenv("INSPECT_URL"),
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(images[render.Front])
 }
-fmt.Println(images[render.Front])
 ```
 
 Use an existing `context.Context` as `ctx`, or pass `context.Background()`. The default API URL is `https://api.floatframe.gg`. Omit `Views` for preview, front, and back. Omit `Format` for lossless WebP. To request one PNG:
 
 ```go
 images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    Views:      []render.View{render.Front},
-    Format:     render.PNG,
+	InspectURL: inspectURL,
+	Views:      []render.View{render.Front},
+	Format:     render.PNG,
 })
 ```
 
@@ -50,8 +56,8 @@ The client reports how long each call took on your side, so slow renders can be 
 
 ```go
 client, err := render.NewClient(render.Config{
-    APIKey:           os.Getenv("RENDER_API_KEY"),
-    DisableTelemetry: true,
+	APIKey:           os.Getenv("RENDER_API_KEY"),
+	DisableTelemetry: true,
 })
 ```
 
@@ -65,8 +71,8 @@ Omit `Appearance` or use `render.AppearanceDefault` to preserve the original lig
 
 ```go
 images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: akInspectURL,
-    Appearance: render.AppearancePattern,
+	InspectURL: akInspectURL,
+	Appearance: render.AppearancePattern,
 })
 ```
 
@@ -76,8 +82,8 @@ The server supports pattern appearance for AK-47 preview, front, and back images
 
 ```go
 images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    Framing:    render.FramingCharm,
+	InspectURL: inspectURL,
+	Framing:    render.FramingCharm,
 })
 ```
 
@@ -90,12 +96,12 @@ For recovery, inspect `*render.Error` with `errors.As`. It includes `Code`, `Sta
 ```go
 var renderErr *render.Error
 if errors.As(err, &renderErr) && renderErr.Code == "wait_timeout" {
-    if renderErr.RenderID != "" {
-        images, err = client.Wait(freshContext, renderErr.RenderID)
-    } else if renderErr.IdempotencyKey != "" {
-        images, err = client.Render(freshContext, request,
-            render.SubmitOptions{IdempotencyKey: renderErr.IdempotencyKey})
-    }
+	if renderErr.RenderID != "" {
+		images, err = client.Wait(freshContext, renderErr.RenderID)
+	} else if renderErr.IdempotencyKey != "" {
+		images, err = client.Render(freshContext, request,
+			render.SubmitOptions{IdempotencyKey: renderErr.IdempotencyKey})
+	}
 }
 ```
 
@@ -115,8 +121,8 @@ To override the displayed StatTrak counter, pass a pointer to an integer from 0 
 ```go
 counter := 1337
 images, err := client.Render(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    StatTrak:   &counter,
+	InspectURL: inspectURL,
+	StatTrak:   &counter,
 })
 ```
 
@@ -126,14 +132,14 @@ A bot can post an image link before the render finishes. Submit with `Create` an
 
 ```go
 result, err := client.Create(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    Views:      []render.View{render.Front},
+	InspectURL: inspectURL,
+	Views:      []render.View{render.Front},
 }, render.SubmitOptions{IdempotencyKey: "listing-123-front-v1", Links: true})
 if err != nil {
-    return err
+	return err
 }
 if link, ok := result.Links[render.Front]; ok {
-    postEmbed(link)
+	postEmbed(link)
 }
 ```
 
@@ -147,18 +153,18 @@ The API keeps a render's images forever unless you ask otherwise. If you store t
 
 ```go
 created, err := client.Create(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    Retention:  render.RetainFor(time.Hour),
+	InspectURL: inspectURL,
+	Retention:  render.RetainFor(time.Hour),
 }, render.SubmitOptions{Links: true})
 if err != nil {
-    return err
+	return err
 }
 images, err := client.Wait(ctx, created.ID)
 if err != nil {
-    return err
+	return err
 }
 if err := saveImages(images); err != nil {
-    return err
+	return err
 }
 return client.Delete(ctx, created.ID)
 ```
@@ -172,7 +178,7 @@ A render with a retention carries ``RetainUntil`` when links are on. After that 
 ```go
 card, err := render.ImageURL(images[render.Front], render.Card)
 if err != nil {
-    return err
+	return err
 }
 ```
 
@@ -190,11 +196,11 @@ Verify each POST with `render.VerifyWebhook(secret, r.Header, rawBody)` before y
 
 ```go
 result, err := client.Create(ctx, render.RenderRequest{
-    InspectURL: inspectURL,
-    WebhookID: hook.ID,
+	InspectURL: inspectURL,
+	WebhookID:  hook.ID,
 })
 if err != nil {
-    return err
+	return err
 }
 ```
 
