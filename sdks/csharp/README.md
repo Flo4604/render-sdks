@@ -2,12 +2,8 @@
 
 `RenderAsync` returns finished image URLs, whether the images are cached or need a new render. It handles submission, retries, and polling. The package targets .NET 8 or later and has no package dependencies.
 
-Run these commands in the project directory. Keep the package available as a local source for subsequent restores until NuGet.org lists it.
-
 ```sh
-curl -fLO https://github.com/Flo4604/render-sdks/releases/download/csharp/v0.2.2/FloatFrame.Render.0.2.2.nupkg
-dotnet add package FloatFrame.Render --version 0.2.2 --no-restore
-dotnet restore --source . --source https://api.nuget.org/v3/index.json
+dotnet add package FloatFrame.Render --version 0.2.2
 ```
 
 ```csharp

@@ -5,7 +5,7 @@ Await `client.render()` to get finished image URLs. The SDK handles cached resul
 Install the public wheel:
 
 ```bash
-python -m pip install https://github.com/Flo4604/render-sdks/releases/download/python/v0.2.2/floatframe_render-0.2.2-py3-none-any.whl
+python -m pip install floatframe-render==0.2.2
 export RENDER_API_KEY="your-api-key"
 ```
 
